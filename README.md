@@ -298,6 +298,14 @@ We welcome contributions! Please follow these steps:
 - Update documentation as needed
 - Follow the existing code style
 
+## 📸 Live demo
+
+Screenshots captured from a local run of this project:
+
+[![Data-Analytics-Dashboard demo](https://callreef-demos.space.mcode.io/assets/analytics.png)](https://callreef-demos.space.mcode.io)
+
+**[View the full demo gallery →](https://callreef-demos.space.mcode.io)** — the other projects in this portfolio are captured there too.
+
 ## 📄 License
 
 This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
