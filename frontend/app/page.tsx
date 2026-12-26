@@ -248,11 +248,11 @@ export default function Dashboard() {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis 
                       dataKey="Date" 
-                      tickFormatter={(value) => new Date(value).toLocaleDateString()}
+                      tickFormatter={(value) => new Date(String(value)).toLocaleDateString()}
                     />
                     <YAxis />
                     <Tooltip 
-                      labelFormatter={(value) => new Date(value).toLocaleDateString()}
+                      labelFormatter={(value) => new Date(String(value)).toLocaleDateString()}
                       formatter={(value, name) => [`$${value}`, name]}
                     />
                     <Line 
@@ -294,12 +294,12 @@ export default function Dashboard() {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis 
                       dataKey="Date" 
-                      tickFormatter={(value) => new Date(value).toLocaleDateString()}
+                      tickFormatter={(value) => new Date(String(value)).toLocaleDateString()}
                     />
                     <YAxis />
                     <Tooltip 
-                      labelFormatter={(value) => new Date(value).toLocaleDateString()}
-                      formatter={(value) => [value.toLocaleString(), 'Volume']}
+                      labelFormatter={(value) => new Date(String(value)).toLocaleDateString()}
+                      formatter={(value) => [Number(value).toLocaleString(), 'Volume']}
                     />
                     <Bar dataKey="Volume" fill="#3b82f6" />
                   </BarChart>
@@ -317,11 +317,11 @@ export default function Dashboard() {
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis 
                         dataKey="Date" 
-                        tickFormatter={(value) => new Date(value).toLocaleDateString()}
+                        tickFormatter={(value) => new Date(String(value)).toLocaleDateString()}
                       />
                       <YAxis domain={[0, 100]} />
                       <Tooltip 
-                        labelFormatter={(value) => new Date(value).toLocaleDateString()}
+                        labelFormatter={(value) => new Date(String(value)).toLocaleDateString()}
                         formatter={(value) => [typeof value === 'number' ? value.toFixed(2) : value, 'RSI']}
                       />
                       <Line 
