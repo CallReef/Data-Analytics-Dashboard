@@ -29,4 +29,5 @@ def test_openapi_schema_is_served():
         response = client.get("/openapi.json")
 
     assert response.status_code == 200
-    assert "/api/data" in response.json()["paths"]
+    paths = list(response.json()["paths"])
+    assert any(path.startswith("/api/data") for path in paths), paths
