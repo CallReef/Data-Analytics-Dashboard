@@ -1,5 +1,7 @@
 # 📊 Data Analytics Dashboard
 
+[![CI](https://github.com/CallReef/Data-Analytics-Dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/CallReef/Data-Analytics-Dashboard/actions/workflows/ci.yml)
+
 A comprehensive full-stack data analytics dashboard built with **FastAPI** and **Next.js 16**, featuring real-time financial data visualization, technical analysis, and professional export capabilities.
 
 ![Dashboard Preview](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)
@@ -63,8 +65,8 @@ A comprehensive full-stack data analytics dashboard built with **FastAPI** and *
 ### 🐳 Docker Setup (Recommended)
 ```bash
 # Clone the repository
-git clone <repository-url>
-cd data-dash
+git clone https://github.com/CallReef/Data-Analytics-Dashboard.git
+cd Data-Analytics-Dashboard
 
 # Start the entire stack
 docker-compose up --build
@@ -228,23 +230,40 @@ cd frontend && bun run build
 
 ### 🏗️ Project Structure
 ```
-data-dash/
+Data-Analytics-Dashboard/
 ├── backend/                 # FastAPI backend
 │   ├── app/
-│   │   ├── api/            # API endpoints
+│   │   ├── api/            # API endpoints (data, auth, export)
 │   │   ├── core/          # Configuration & database
 │   │   ├── models/        # Database models
 │   │   └── services/      # Business logic
 │   ├── main.py            # FastAPI application
+│   ├── tests/             # Pytest suite
 │   └── requirements.txt    # Python dependencies
-├── frontend/               # Next.js frontend
+├── frontend/               # Next.js 16 frontend
 │   ├── app/               # App Router pages
 │   ├── components/        # React components
-│   ├── lib/               # Utilities and API client
 │   └── package.json       # Node.js dependencies
 ├── docker-compose.yml     # Docker orchestration
+├── start.sh                # Convenience start script
 └── README.md              # This file
 ```
+
+## 🧪 Testing
+
+```bash
+# Backend tests
+cd backend && python -m pytest tests/ -v
+
+# Frontend production build
+cd frontend && npm run build
+```
+
+## 🔄 Continuous Integration
+
+Every push runs the backend test suite and a production build of the frontend in
+GitHub Actions - see the badge at the top of this file. The workflow lives in
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ## 🔒 Security Features
 
