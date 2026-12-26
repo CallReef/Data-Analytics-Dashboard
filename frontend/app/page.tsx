@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useQuery } from 'react-query'
+import { useQuery } from '@tanstack/react-query'
 import { TrendingUp, TrendingDown, DollarSign, BarChart3, Download, RefreshCw } from 'lucide-react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from 'recharts'
 import { toast } from 'react-hot-toast'
@@ -44,32 +44,26 @@ export default function Dashboard() {
   const [includeIndicators, setIncludeIndicators] = useState(true)
 
   // Fetch stock data
-  const { data: stockData, isLoading: isLoadingData, error: dataError, refetch: refetchData } = useQuery(
-    ['stockData', selectedSymbol, selectedPeriod, includeIndicators],
-    () => api.getStockData(selectedSymbol, selectedPeriod, includeIndicators),
-    {
-      enabled: !!selectedSymbol,
-      refetchInterval: 30000, // Refetch every 30 seconds
-    }
-  )
+  const { data: stockData, isLoading: isLoadingData, error: dataError, refetch: refetchData } = useQuery({
+    queryKey: ['stockData', selectedSymbol, selectedPeriod, includeIndicators],
+    queryFn: () => api.getStockData(selectedSymbol, selectedPeriod, includeIndicators),
+    enabled: !!selectedSymbol,
+    refetchInterval: 30000, // Refetch every 30 seconds
+  })
 
   // Fetch summary data
-  const { data: summaryData, isLoading: isLoadingSummary } = useQuery(
-    ['summary', selectedSymbol],
-    () => api.getStockSummary(selectedSymbol),
-    {
-      enabled: !!selectedSymbol,
-    }
-  )
+  const { data: summaryData, isLoading: isLoadingSummary } = useQuery({
+    queryKey: ['summary', selectedSymbol],
+    queryFn: () => api.getStockSummary(selectedSymbol),
+    enabled: !!selectedSymbol,
+  })
 
   // Fetch supported symbols
-  const { data: symbolsData } = useQuery(
-    'supportedSymbols',
-    () => api.getSupportedSymbols(),
-    {
-      refetchInterval: 60000, // Refetch every minute
-    }
-  )
+  const { data: symbolsData } = useQuery({
+    queryKey: ['supportedSymbols'],
+    queryFn: () => api.getSupportedSymbols(),
+    refetchInterval: 60000, // Refetch every minute
+  })
 
   const handleExportCSV = async () => {
     try {
