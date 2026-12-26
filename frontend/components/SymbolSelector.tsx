@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useQuery } from 'react-query'
+import { useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/api'
 
 interface SymbolSelectorProps {
@@ -14,13 +14,11 @@ export function SymbolSelector({ value, onChange, symbols: propSymbols }: Symbol
   const [searchTerm, setSearchTerm] = useState('')
   const [isOpen, setIsOpen] = useState(false)
 
-  const { data: symbolsData } = useQuery(
-    'supportedSymbols',
-    () => api.getSupportedSymbols(),
-    {
-      enabled: !propSymbols,
-    }
-  )
+  const { data: symbolsData } = useQuery({
+    queryKey: ['supportedSymbols'],
+    queryFn: () => api.getSupportedSymbols(),
+    enabled: !propSymbols,
+  })
 
   const symbols = propSymbols || symbolsData?.symbols || []
   const filteredSymbols = symbols.filter((symbol: string) =>
