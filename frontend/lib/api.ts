@@ -43,6 +43,7 @@ export interface StockSummary {
   avg_volume: number
   volatility: number | null
   rsi: number | null
+  market_cap?: number | null
   trend_analysis?: Record<string, unknown>
 }
 
