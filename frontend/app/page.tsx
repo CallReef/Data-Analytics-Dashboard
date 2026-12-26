@@ -178,15 +178,15 @@ export default function Dashboard() {
             </div>
             <div className="stat-card">
               <div className="flex items-center">
-                {summaryData.change >= 0 ? (
+                {(summaryData.change ?? 0) >= 0 ? (
                   <TrendingUp className="h-8 w-8 text-success-600" />
                 ) : (
                   <TrendingDown className="h-8 w-8 text-danger-600" />
                 )}
                 <div className="ml-4">
                   <p className="text-sm font-medium text-gray-500">Change</p>
-                  <p className={`text-2xl font-bold ${summaryData.change >= 0 ? 'text-success-600' : 'text-danger-600'}`}>
-                    {summaryData.change >= 0 ? '+' : ''}${summaryData.change} ({summaryData.change_percent}%)
+                  <p className={`text-2xl font-bold ${(summaryData.change ?? 0) >= 0 ? 'text-success-600' : 'text-danger-600'}`}>
+                    {(summaryData.change ?? 0) >= 0 ? '+' : ''}${summaryData.change ?? 0} ({summaryData.change_percent ?? 0}%)
                   </p>
                 </div>
               </div>
